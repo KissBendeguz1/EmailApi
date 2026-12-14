@@ -48,3 +48,4 @@ C:\Users\kissb\source\repos\SendMailApi\SendMailApi\obj\Debug\net10.0\refint\Sen
 C:\Users\kissb\source\repos\SendMailApi\SendMailApi\obj\Debug\net10.0\SendMailApi.pdb
 C:\Users\kissb\source\repos\SendMailApi\SendMailApi\obj\Debug\net10.0\SendMailApi.genruntimeconfig.cache
 C:\Users\kissb\source\repos\SendMailApi\SendMailApi\obj\Debug\net10.0\ref\SendMailApi.dll
+C:\Users\kissb\source\repos\SendMailApi\SendMailApi\obj\Debug\net10.0\SendMailApi.sourcelink.json
