@@ -1,5 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using SendMailApi.Models;
 
 namespace SendMailApi
 {
@@ -11,6 +13,9 @@ namespace SendMailApi
 
             // Add services to the container.
             builder.Services.AddScoped<Services.Interfaces.ISend, Services.Interfaces.Send>();
+            builder.Services.AddDbContext<EmailsContext>(options => {
+                options.UseMySQL(builder.Configuration.GetConnectionString("MySql")!);
+            });
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SendMailApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f926afbc9df7b7dea23d256ac7855645d44f9265")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f87a98ac10d7dc7ee1ad220823369ca224dba45")]
 [assembly: System.Reflection.AssemblyProductAttribute("SendMailApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SendMailApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

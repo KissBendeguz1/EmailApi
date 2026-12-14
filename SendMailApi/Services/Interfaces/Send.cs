@@ -1,6 +1,7 @@
 ﻿using MailKit;
 using MimeKit;
 using MimeKit.Text;
+using SendMailApi.Models;
 using SendMailApi.Models.Dtos;
 
 namespace SendMailApi.Services.Interfaces
@@ -8,10 +9,12 @@ namespace SendMailApi.Services.Interfaces
     public class Send : ISend
     {
         private readonly IConfiguration _configuration;
+        private readonly EmailsContext _emailsContext;
 
-        public Send(IConfiguration configuration)
+        public Send(IConfiguration configuration, EmailsContext emailsContext)
         {
             _configuration = configuration;
+            _emailsContext = emailsContext;
         }
 
         public void SendMail(SendMailDto sendMailDto)
@@ -27,6 +30,21 @@ namespace SendMailApi.Services.Interfaces
             smtp.Authenticate(_configuration.GetSection("EmailSettings:EmailUsername").Value!, _configuration.GetSection("EmailSettings:EmailPassword").Value!);
             smtp.Send(email);
             smtp.Disconnect(true);
+        }
+
+        public async Task SaveEmail(SaveMailDto saveMailDto)
+        {
+            var email = new User
+            {
+                Id = saveMailDto.Id,
+                To = saveMailDto.To,
+                Subject = saveMailDto.Subject,
+                Body = saveMailDto.Body,
+                RegTime = saveMailDto.RegTime,
+            };
+
+            await _emailsContext.Users.AddAsync(email);
+            await _emailsContext.SaveChangesAsync();
         }
     }
 }
